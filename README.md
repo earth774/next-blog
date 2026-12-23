@@ -1,222 +1,126 @@
-# Amiearth Blog
+# Amiearth
 
-A modern, high-performance personal blog built with Next.js 15, TypeScript, and Tailwind CSS. This blog focuses on web development, programming, and technology insights.
+Amiearth is the personal blog of Sutthiphong Nuanma (Earth), a software developer in Chiang Rai, Thailand. He writes Thai essays about using AI in day-to-day software work as a developer, PM, and product owner. Recent posts look at coding agents, requirements, review, and where a person still has to own the decision. Older posts cover JavaScript, Git, databases, and other programming notes.
 
-## 🚀 Features
+The live site is [https://www.amiearth.com/](https://www.amiearth.com/). `https://amiearth.com` redirects there.
 
-### SEO & Performance
+## Who writes it
 
-- **Advanced SEO Optimization**: Comprehensive meta tags, Open Graph, Twitter Cards
-- **Structured Data**: JSON-LD schema markup for better search engine understanding
-- **Core Web Vitals Monitoring**: Built-in performance tracking and optimization
-- **Progressive Web App (PWA)**: Installable web app with manifest.json
-- **Image Optimization**: WebP/AVIF support with automatic format selection
-- **Performance Monitoring**: Real-time Core Web Vitals tracking
+Sutthiphong Nuanma publishes as Earth / Amiearth. He is a full-stack developer based in Chiang Rai. On the blog he writes from the combined view of developer, PM, and PO, including work with junior teams.
 
-### Content Management
+- Website: [https://www.amiearth.com/](https://www.amiearth.com/)
+- GitHub: [@earth774](https://github.com/earth774)
+- X: [@1amiearth](https://x.com/1amiearth)
+- About page: [https://www.amiearth.com/about](https://www.amiearth.com/about)
+- Email: [sutthiphongnuanma@gmail.com](mailto:sutthiphongnuanma@gmail.com)
 
-- **Markdown Support**: Write content in Markdown with frontmatter
-- **Dynamic Routing**: Automatic page generation for blog posts and projects
-- **RSS Feed**: Comprehensive RSS feed with categories and metadata
-- **Sitemap Generation**: Automatic XML sitemap with priority and change frequency
+## What the site contains
 
-### User Experience
+- Home (`/`) introduces Earth, the latest article, recent posts, and a few selected projects.
+- Blog (`/blog`) lists posts with search, year filters, and pagination. Each post is a Markdown article with reading time, tags, previous/next links, and an optional listen control that uses the browser speech API.
+- Projects (`/project`) lists tools, products, and npm packages from Markdown files in `src/content/projects/`.
+- About (`/about`) covers background, experience, skills, and contact.
 
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Dark Mode Ready**: CSS variables for easy theming
-- **Accessibility**: ARIA labels and semantic HTML
-- **Fast Navigation**: Optimized routing and preloading
+The repository currently holds 82 posts under `src/content/posts/` and 12 project entries under `src/content/projects/`.
 
-## 🛠️ Tech Stack
+## Features
 
-- **Framework**: Next.js 15 with App Router
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Content**: Markdown with gray-matter
-- **Performance**: Vercel Speed Insights, Core Web Vitals
-- **Analytics**: Google Analytics 4
-- **Deployment**: Vercel (optimized)
+- Markdown posts with YAML frontmatter, loaded by `getAllPosts` in `src/lib/posts.ts`
+- Blog index search, year filter, and client-side pagination
+- RSS feed at `/feed.xml` (also `/rss`)
+- XML sitemap and `robots.txt`
+- Per-page metadata, Open Graph tags, Twitter cards, and JSON-LD
+- Image optimization with WebP and AVIF
+- Light and dark colors via `prefers-color-scheme`
+- Web app manifest and a service worker
+- Google Analytics, Google AdSense, and Vercel Speed Insights
 
-## 📁 Project Structure
+## Stack
 
-```
-next-blog/
-├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── components/         # Reusable components
-│   │   ├── blog/              # Blog pages and components
-│   │   ├── project/           # Project showcase
-│   │   └── about/             # About page
-│   ├── content/               # Markdown content
-│   │   ├── posts/             # Blog posts
-│   │   └── projects/          # Project descriptions
-│   └── lib/                   # Utility functions
-├── public/                    # Static assets
-└── config files              # Next.js, Tailwind, etc.
-```
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
+- Markdown with `gray-matter` and `markdown-to-jsx`
+- RSS via the `rss` package
+- Hosted on Vercel, with Cloudflare in front of the live domain
 
-## 🚀 Getting Started
+## Run locally
 
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
+Next.js 16 needs Node.js 20.9 or later.
 
 ```bash
 git clone https://github.com/earth774/next-blog.git
 cd next-blog
-```
-
-2. Install dependencies:
-
-```bash
 npm install
-```
-
-3. Run the development server:
-
-```bash
 npm run dev
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-## 📝 Content Management
+Other scripts:
 
-### Adding Blog Posts
-
-1. Create a new directory in `src/content/posts/[post-name]/`
-2. Add a markdown file with frontmatter:
-
-```markdown
----
-title: "Your Post Title"
-date: "2024-01-01"
-image: "/images/posts/post-name/hero.webp"
-excerpt: "Brief description of your post"
----
-
-Your content here...
+```bash
+npm run build
+npm start
+npm run lint
 ```
 
-3. Add images to the corresponding directory in `public/images/posts/`
+`NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` is optional. If it is unset, the layout uses the site verification value already in the code.
 
-### Adding Projects
+## Add a post
 
-1. Create a markdown file in `src/content/projects/`
-2. Add frontmatter:
+1. Create `src/content/posts/<slug>/<slug>.md`.
+2. Add frontmatter and the article body:
 
 ```markdown
 ---
-title: "Project Name"
+title: "Post title"
+date: "2026-01-01"
+excerpt: "Short summary"
+author: "Sutthiphong Nuanma"
+image: "/images/posts/<slug>.webp"
+tags:
+  - AI
+---
+
+Article body in Markdown.
+```
+
+3. Put cover images in `public/images/posts/`. If `image` is omitted, the loader looks for an image in `public/images/posts/<slug>/`.
+
+## Add a project
+
+Create a Markdown file in `src/content/projects/` with frontmatter:
+
+```markdown
+---
+title: "Project name"
 description: "Project description"
-link: "https://project-url.com"
-date: "2024-01-01"
+link: "https://example.com"
+date: "2026-01-01"
 status: "active"
+icon: "project"
+category: "project"
 ---
 ```
 
-## 🔧 Configuration
+`status` is `active`, `maintenance`, or `closed`. `category` is `project`, `npm`, or `wordpress`.
 
-### Environment Variables
+## Project layout
 
-Create a `.env.local` file:
-
-```env
-NEXT_PUBLIC_SITE_URL=https://yourdomain.com
-GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+```
+next-blog/
+├── src/
+│   ├── app/                 # App Router pages, feed, sitemap, robots
+│   ├── content/
+│   │   ├── posts/           # One folder per post
+│   │   └── projects/        # One Markdown file per project
+│   └── lib/                 # Post, project, and metadata helpers
+├── public/                  # Static assets, manifest, service worker
+└── package.json
 ```
 
-### SEO Configuration
+## Deploy
 
-Update metadata in `src/app/layout.tsx` and individual pages for:
-
-- Site title and description
-- Open Graph tags
-- Twitter Cards
-- Structured data
-
-## 📊 Performance Features
-
-### Core Web Vitals
-
-- **LCP (Largest Contentful Paint)**: Optimized with priority images
-- **FID (First Input Delay)**: Minimal JavaScript execution
-- **CLS (Cumulative Layout Shift)**: Stable layouts with proper image sizing
-
-### Optimization Techniques
-
-- **Image Optimization**: Automatic WebP/AVIF conversion
-- **Code Splitting**: Dynamic imports for better performance
-- **Caching**: Aggressive caching headers for static assets
-- **Compression**: Gzip compression enabled
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-
-1. Connect your GitHub repository to Vercel
-2. Configure build settings:
-   - Build Command: `npm run build`
-   - Output Directory: `.next`
-3. Deploy automatically on push to main branch
-
-### Other Platforms
-
-The app is optimized for Vercel but can be deployed to any Node.js hosting platform.
-
-## 📈 Analytics & Monitoring
-
-- **Google Analytics 4**: User behavior tracking
-- **Vercel Speed Insights**: Performance monitoring
-- **Core Web Vitals**: Real-time performance metrics
-- **Custom Performance Monitoring**: Built-in performance tracking
-
-## 🔍 SEO Features
-
-### Search Engine Optimization
-
-- **Meta Tags**: Comprehensive meta tag management
-- **Structured Data**: JSON-LD schema markup
-- **Sitemap**: Automatic XML sitemap generation
-- **RSS Feed**: Rich RSS feed with categories
-- **Robots.txt**: Search engine crawling instructions
-
-### Social Media
-
-- **Open Graph**: Facebook, LinkedIn sharing optimization
-- **Twitter Cards**: Twitter sharing optimization
-- **Rich Snippets**: Enhanced search result display
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Next.js team for the amazing framework
-- Vercel for hosting and performance tools
-- Tailwind CSS for the utility-first CSS framework
-- The open-source community for inspiration
-
-## 📞 Contact
-
-- **Website**: [https://amiearth.com](https://amiearth.com)
-- **Email**: contact@amiearth.com
-- **GitHub**: [@earth774](https://github.com/earth774)
-
----
-
-Built with ❤️ by [Sutthiphong Nuanma](https://amiearth.com) in Chiang Rai, Thailand 🇹🇭
+The production site runs on Vercel. A push to `main` is the usual deploy path. Build with `npm run build`. The Next.js output directory is `.next`.
